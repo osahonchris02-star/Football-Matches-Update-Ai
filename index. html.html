@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Matches Update AI Chatbot</title>
+    <style>
+        :root {
+  --primary-color: #075E54; /* WhatsApp green */
+  --secondary-color: #25D366; /* WhatsApp light green */
+  --background-color: #E5DDD5;
+  --text-color: #333;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.chat-container {
+  background-color: #fff;
+  padding: 0;
+  border-radius: 10px;
+  box-shadow: (5px 5px 5px);
+  width: 500px;
+  overflow: hidden;
+}
+
+.chat-header {
+  background-color: blue;
+  color: #fff;
+  padding: 10px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.chat-log {
+  padding: 120px;
+  height: 300px;
+  overflow-y: auto;
+  background-color: black;
+}
+
+.message {
+  margin-bottom: 50px;
+  padding: 10px;
+  border-radius: 50px;
+  max-width: 80%;
+}
+
+.user-message {
+  background-color: white;
+  text-align: right;
+  margin-left: auto;
+  border-radius: 10px 0 10px 10px;
+  color:black;
+  align-self: flex-end;
+  paddin: 120px;
+  }
+
+.ai-message {
+  background-color: blue;
+  text-align: left;
+  border-radius: 0 10px 10px 10px;
+}
+
+#user-input {
+  width: 80%;
+  padding: 10px;
+  border: black;
+  border-radius: 60px;
+  box- shadow: (7px 7px 7px)
+  background-color: #F0F0F0;
+}
+
+#send-btn {
+  width: 18%;
+  padding: 10px;
+  border: none;
+  background-color: red;
+  color: #fff;
+  cursor: pointer;
+}
+
+.chat-footer {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background-color: #F0F0F0;
+}
+
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header"> Premier league,Lagiga and Seria Match Update AI Chatbot 🤖</div>
+        <div class="chat-log" id="chat-log"></div>
+        <input id="user-input" type="text" placeholder="Type a question...">
+        <button id="send-btn">Send</button>
+    </div>
+    <script>
+      const chatLog = document.getElementById('chat-log');
+const userInput = document.getElementById('user-input');
+const sendBtn = document.getElementById('send-btn');
+const questions = [
+  { question: "", answer:"‎" },
+  { question: "Laliga", answer: "Today(Saturday Feb 14      2026). Laliga(times are local WAT - UCT+1)13:00 - Espanyol vs Celta Vigo 15:15 - Getafe vs Villarreal 17:30- Sevilla vs Alaves 20:00- Real Madrid vs Real Sociedad" },
+  { question: "Premier League", answer: "There are no premier league matches for this  Saturday and Sunday." },
+  { question: "Serie A", answer: "...No matches found for today in the current search resut. " },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "", answer: "" },
+  { question: "hi", answer: "Hello👋,welcome to match update Ai here u can access live match scores,halftime scores and fulltime score. Just type in the League match u are looking for,and updates will be shown." }
+];
+
+sendBtn.addEventListener('click', () => {
+  const userQuestion = userInput.value.trim();
+  if (userQuestion) {
+    const userMessage = document.createElement('div');
+    userMessage.classList.add('message', 'user-message');
+    userMessage.textContent = userQuestion;
+    chatLog.appendChild(userMessage);
+
+    // Show typing indicator
+    const typingIndicator = document.createElement('div');
+    typingIndicator.classList.add('message', 'ai-message');
+    typingIndicator.textContent = 'Typing...';
+    chatLog.appendChild(typingIndicator);
+    chatLog.scrollTop = chatLog.scrollHeight;
+
+    // Delay AI response
+    setTimeout(() => {
+      chatLog.removeChild(typingIndicator);
+      const aiAnswer = getAiAnswer(userQuestion);
+      const aiMessage = document.createElement('div');
+      aiMessage.classList.add('message', 'ai-message');
+      aiMessage.textContent = aiAnswer;
+      chatLog.appendChild(aiMessage);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }, 2000); // 2-second delay
+
+    userInput.value = '';
+  }
+});
+
+function getAiAnswer(question) {
+  const matchedQuestion = questions.find(q => q.question.toLowerCase() === question.toLowerCase());
+  return matchedQuestion ? matchedQuestion.answer : "Sorry, I don't know that one!";
+} 
+    </script>
+</body>
+</html>
